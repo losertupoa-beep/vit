@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Secret - Симулятор склада</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mini Secret</h1>
+            <div class="player-info">
+                <div class="money">Баланс: <span id="money">10000</span> ₽</div>
+                <div class="diamonds">Бриллианты: <span id="diamonds">0</span> 💎</div>
+                <div class="level">Уровень: <span id="level">1</span></div>
+                <div class="exp">Опыт: <span id="exp">0</span>/<span id="exp-next">100</span></div>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="map">Карта</button>
+            <button class="tab-btn" data-tab="warehouse">Склады</button>
+            <button class="tab-btn" data-tab="market">Рынок</button>
+            <button class="tab-btn" data-tab="upgrades">Улучшения</button>
+            <button class="tab-btn" data-tab="blackmarket">Черный рынок</button>
+            <button class="tab-btn" data-tab="pvz">ПВЗ</button>
+            <button class="tab-btn" data-tab="minigames">Мини-игры</button>
+        </nav>
+
+        <main class="tab-content">
+            <div id="map-tab" class="tab-pane active">
+                <h2>Карта России</h2>
+                <div class="map-container">
+                    <!-- Карта России с точками складов -->
+                    <div class="russia-map">
+                        <img src="images/russia-map.jpg" alt="Карта России" usemap="#warehousemap">
+                        <map name="warehousemap">
+                            <!-- Здесь будут области для складов -->
+                        </map>
+                    </div>
+                </div>
+            </div>
+
+            <div id="warehouse-tab" class="tab-pane">
+                <h2>Мои склады</h2>
+                <div class="warehouses-list">
+                    <!-- Список складов будет генерироваться JavaScript -->
+                </div>
+            </div>
+
+            <div id="market-tab" class="tab-pane">
+                <h2>Рынок ресурсов</h2>
+                <div class="market-content">
+                    <div class="resources-market">
+                        <!-- Рынок ресурсов -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="upgrades-tab" class="tab-pane">
+                <h2>Улучшения</h2>
+                <div class="upgrades-categories">
+                    <button class="category-btn active" data-category="security">Безопасность</button>
+                    <button class="category-btn" data-category="efficiency">Эффективность</button>
+                    <button class="category-btn" data-category="equipment">Оборудование</button>
+                    <button class="category-btn" data-category="workers">Сотрудники</button>
+                </div>
+                <div class="upgrades-list">
+                    <!-- Список улучшений -->
+                </div>
+            </div>
+
+            <div id="blackmarket-tab" class="tab-pane">
+                <h2>Черный рынок</h2>
+                <div class="blackmarket-content">
+                    <p>Доступ откроется на 20 уровне</p>
+                </div>
+            </div>
+
+            <div id="pvz-tab" class="tab-pane">
+                <h2>Пункты выдачи заказов</h2>
+                <div class="pvz-content">
+                    <p>Баланс ПВЗ и складов: <span id="pvz-balance">0</span></p>
+                </div>
+            </div>
+
+            <div id="minigames-tab" class="tab-pane">
+                <h2>Мини-игры</h2>
+                <div class="minigames-list">
+                    <div class="minigame" data-game="shelving">
+                        <h3>Расстановка коробок</h3>
+                        <p>Расставьте коробки по правильным полкам</p>
+                        <button class="play-btn">Играть</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/game-data.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
